@@ -1,0 +1,23 @@
+# Test: a subset of bus lines
+
+An experiment in building a map that shows only a few bus lines instead of the whole network.
+In this case: E031, U10, E080 and E105, between Vicenza, Padua, Piazzola, Rubano and Abano (Italy).
+
+The map shows routes, stops and live bus positions, refreshed every 20 seconds.
+It is a single HTML page, with no server.
+
+## Where the data comes from
+
+- **Busitalia Veneto** operates the service and is the source of the data on lines and buses.
+- **[BusOne](https://busone.app)** makes it available in open formats:
+  - routes and stops as GTFS, embedded in the page when it was built;
+  - bus positions as GTFS Realtime, read directly by the browser.
+
+Line E080 is run jointly with SVT (Società Vicentina Trasporti, the Vicenza public transport company), so some of its trips may not appear on the map.
+
+Base map: [OpenFreeMap](https://openfreemap.org), with data © OpenStreetMap contributors.
+
+## Terms of use
+
+For personal, non-commercial use only. This is an unofficial project, not affiliated with Busitalia Veneto or BusOne.
+BusOne may suspend access to the data at any time.
