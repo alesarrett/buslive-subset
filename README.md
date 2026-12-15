@@ -6,6 +6,7 @@ In this case: E031, U10, E080 and E105, between Vicenza, Padua, Piazzola, Rubano
 The map shows routes, stops and live bus positions, refreshed every 20 seconds.
 Each bus also shows how many minutes it is running late or early, refreshed every minute, and a fan pointing in its direction of travel.
 It is a single HTML page, with no server.
+A web app manifest and icons let you add it to a phone's home screen as an app.
 
 ## Where the data comes from
 
