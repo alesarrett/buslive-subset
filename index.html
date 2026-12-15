@@ -29,6 +29,7 @@ button small{display:block;font-size:12px;font-weight:400}
 .stop .line{display:inline-block;min-width:34px;margin:0 6px;padding:0 4px;border-radius:6px;background:var(--c);color:#fff;font-size:12px;font-weight:700;text-align:center}
 .stop .late{color:#d40000;font-weight:700}
 .stop .early{color:#1a8a34;font-weight:700}
+.stop s{margin-right:4px;color:#777}
 .stop .note{font-size:12px;color:#555}
 .stop .when{display:flex;flex-wrap:wrap;gap:4px}
 .stop .when input,.stop .when button{font:inherit;font-size:13px;padding:3px 4px;border:1px solid #999;border-radius:6px;background:#fff;color:#111}
@@ -142,6 +143,11 @@ function add(parent, tag, text, cls) {
 
 const italian = day => day.slice(6) + '/' + day.slice(4, 6) + '/' + day.slice(0, 4);
 
+const clock = min => {
+  const t = (min + 1440) % 1440;
+  return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+};
+
 // elenco dei passaggi: si ridisegna da solo quando cambiano giorno e ora
 function showDepartures(box, stopId) {
   box.textContent = '';
@@ -159,10 +165,9 @@ function showDepartures(box, stopId) {
   const list = departures(stopId, date, live);
   for (const d of list) {
     const row = add(box, 'div', '');
-    const t = (d.time + 1440) % 1440;
-    add(row, 'span', String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'));
-    if (d.sec !== undefined)
-      add(row, 'span', ' ' + delayText(d.sec)[0], Math.round(d.sec / 60) > 0 ? 'late' : 'early');
+    // con il ritardo: orario programmato barrato (se diverso) e orario stimato
+    if (d.expected !== d.time) add(row, 's', clock(d.time));
+    add(row, 'span', clock(d.expected), d.sec === undefined ? '' : d.expected > d.time ? 'late' : 'early');
     add(row, 'span', d.k, 'line').style.setProperty('--c', DATA.lines[d.k].color);
     add(row, 'span', d.dest);
   }
