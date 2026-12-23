@@ -109,16 +109,18 @@ for (const [k, l] of Object.entries(DATA.lines)) {
 }
 
 // piccolo triangolo accanto alla fermata, ruotato nella direzione di marcia (nessuno se la direzione non è univoca)
-function arrowImage() {
-  const c = document.createElement('canvas'); c.width = c.height = 48; // il centro è la fermata, la punta è in alto
+function arrowImage(color) {
+  const c = document.createElement('canvas'); c.width = c.height = 72; // il centro è la fermata, la punta è in alto
   const g = c.getContext('2d');
-  g.beginPath(); g.moveTo(24, 0); g.lineTo(32, 11); g.lineTo(16, 11); g.closePath();
-  g.fillStyle = '#000'; g.fill();
-  return g.getImageData(0, 0, 48, 48);
+  g.beginPath(); g.moveTo(36, 5.4); g.lineTo(48.6, 23.4); g.lineTo(23.4, 23.4); g.closePath();
+  // il bordo bianco è disegnato nell'immagine (una per colore): l'alone di MapLibre su un'icona così non si vede
+  g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.stroke();
+  g.fillStyle = color; g.fill();
+  return g.getImageData(0, 0, 72, 72);
 }
 
 map.on('load', () => {
-  map.addImage('stop-arrow', arrowImage(), {pixelRatio: 2, sdf: true});
+  for (const [k, l] of Object.entries(DATA.lines)) map.addImage('stop-arrow-' + k, arrowImage(l.color), {pixelRatio: 2});
   for (const [k, l] of Object.entries(DATA.lines)) {
     const vis = on[k] ? 'visible' : 'none';
     map.addSource(k, {type: 'geojson', data: {type: 'Feature', geometry: {type: 'MultiLineString', coordinates: l.shapes}}});
@@ -128,10 +130,9 @@ map.on('load', () => {
       ({type: 'Feature', properties: {name: s[2], id: s[3], b: s[4]}, geometry: {type: 'Point', coordinates: [s[0], s[1]]}}))}});
     map.addLayer({id: k + '-stops', type: 'circle', source: k + 's', minzoom: 12, layout: {visibility: vis},
       paint: {'circle-radius': 5, 'circle-color': '#fff', 'circle-stroke-color': l.color, 'circle-stroke-width': 2}});
-    map.addLayer({id: k + '-dir', type: 'symbol', source: k + 's', minzoom: 16, filter: ['!=', ['get', 'b'], null],
-      layout: {'icon-image': 'stop-arrow', 'icon-rotate': ['get', 'b'], 'icon-rotation-alignment': 'map', 'icon-allow-overlap': true,
-        'icon-ignore-placement': true, visibility: vis},
-      paint: {'icon-color': l.color, 'icon-halo-color': '#fff', 'icon-halo-width': 1}});
+    map.addLayer({id: k + '-dir', type: 'symbol', source: k + 's', minzoom: 15, filter: ['!=', ['get', 'b'], null],
+      layout: {'icon-image': 'stop-arrow-' + k, 'icon-rotate': ['get', 'b'], 'icon-rotation-alignment': 'map', 'icon-allow-overlap': true,
+        'icon-ignore-placement': true, visibility: vis}});
   }
   // percorso e fermate successive del bus toccato; ordine: linee, percorso evidenziato, fermate, frecce, fermate evidenziate
   const emptyCollection = {type: 'FeatureCollection', features: []};
