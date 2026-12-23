@@ -1,7 +1,7 @@
 # Test: a subset of bus lines
 
 An experiment in building a map that shows only a few bus lines instead of the whole network.
-In this case: E031, U10, E080 and E105, between Vicenza, Padua, Piazzola, Rubano and Abano (Italy).
+In this case: E031, U10, E080, E105 and E026, between Vicenza, Padua, Piazzola, Rubano, Abano and Cervarese (Italy).
 
 The map shows routes, stops and live bus positions, refreshed every 20 seconds.
 Each bus also shows how many minutes it is running late or early, refreshed every minute, and a fan pointing in its direction of travel.
