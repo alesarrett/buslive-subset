@@ -15,7 +15,7 @@ A web app manifest and icons let you add it to a phone's home screen as an app.
   - routes and stops as GTFS, embedded in the page when it was built;
   - bus positions and delays as GTFS Realtime, read directly by the browser.
 
-Line E080 is run jointly with SVT (Società Vicentina Trasporti, the Vicenza public transport company), so some of its trips may not appear on the map.
+Line E080 is run jointly with SVT (Società Vicentina Trasporti, the Vicenza public transport company), and SVT trips are not in the GTFS feed. Their scheduled times, taken from the SVT timetable booklet, are listed at the stops; times at intermediate stops are estimates. No live data is shown for them.
 
 Base map: [OpenFreeMap](https://openfreemap.org), with data © OpenStreetMap contributors.
 
